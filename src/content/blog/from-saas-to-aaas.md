@@ -2,7 +2,6 @@
 title: "从 SaaS 到 AaaS：企业数字化的底层代码重写"
 description: "席位制软件正在被结果即服务取代。本文拆解 MaaS → AaaS 的范式跃迁，以及为什么 2026 年是企业软件全链条重写的真正起点。"
 pubDate: 2026-05-15
-heroImage: "/blog-placeholder-1.jpg"
 category: "paradigm-shift"
 tags: ["digital-employee", "saas-transition", "seat-license-end"]
 readingTime: 8
@@ -40,4 +39,4 @@ Gartner 在 2026 年初的 Predicts 报告里给出明确数字：**到 2026 年
 
 ---
 
-*本文为 AaaS Insight 行业观察，部分数据引自 Gartner、Grand View Research 公开报告，不构成投资建议。*
+*本文为 AaaSChina 行业观察，部分数据引自 Gartner、Grand View Research 公开报告，不构成投资建议。*

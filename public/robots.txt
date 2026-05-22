@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aaas-insight.example.com/sitemap-index.xml
+Sitemap: https://aaaschina.com/sitemap-index.xml

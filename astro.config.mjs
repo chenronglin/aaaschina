@@ -11,8 +11,7 @@ import rehypeAutolinkHeadings from "rehype-autolink-headings";
 
 // https://astro.build/config
 export default defineConfig({
-	// TODO: replace with the real production domain before launch.
-	site: "https://aaas-insight.example.com",
+	site: "https://aaaschina.com",
 	integrations: [mdx(), sitemap()],
 	adapter: cloudflare({
 		platformProxy: {

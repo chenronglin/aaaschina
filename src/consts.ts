@@ -1,10 +1,9 @@
 // Site-wide constants. Edit here to change branding, copy, and global config.
 
-export const SITE_TITLE = "AaaS Insight";
+export const SITE_TITLE = "AaaSChina";
 export const SITE_DESCRIPTION =
 	"软件正在隐退，数字劳动力时代已来。专注 AaaS（智能体即服务）的技术、商业与安全洞察。";
-// TODO: replace with the real production domain when ready.
-export const SITE_URL = "https://aaas-insight.example.com";
+export const SITE_URL = "https://aaaschina.com";
 
 export const NAV_LINKS = [
 	{ href: "/", label: "首页" },
@@ -15,9 +14,9 @@ export const NAV_LINKS = [
 // Pinned hero card on the home page. Falls back to the most recent post if the slug isn't found.
 export const FEATURED_POST_SLUG = "from-saas-to-aaas";
 
-export const BUSINESS_EMAIL = "hello@aaas-insight.example.com";
-export const WECHAT_QR_PATH = "/wechat-qr-placeholder.svg";
-export const ICP_PLACEHOLDER = "ICP备案号待补充";
+export const BUSINESS_EMAIL = "chenronglin@gmail.com";
+export const WECHAT_QR_PATH = "/qrcode.jpg";
+export const PERSONAL_WECHAT_QR_PATH = "/personal-wechat-qr.png";
 
 export interface StatTile {
 	value: string;
@@ -45,7 +44,7 @@ export const STATS_BOARD: readonly StatTile[] = [
 	{
 		value: "5 年",
 		label: "MaaS → AaaS 范式跃迁的全链条重写周期",
-		source: "AaaS Insight 行业观察",
+		source: "AaaSChina 行业观察",
 	},
 ] as const;
 
@@ -88,6 +87,6 @@ export const WHITEPAPER = {
 } as const;
 
 export const NEWSLETTER = {
-	title: "订阅 AaaS Insight 行业早报",
+	title: "订阅 AaaSChina 行业早报",
 	subtitle: "每周一封，覆盖范式、协议、定价与安全治理的高密度信息。",
 } as const;

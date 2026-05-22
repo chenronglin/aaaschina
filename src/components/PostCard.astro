@@ -17,11 +17,6 @@ const href = `/blogs/${post.id}/`;
 
 <article class:list={['post-card', `variant-${variant}`]}>
 	<a href={href} class="card-link" aria-label={post.data.title}>
-		{post.data.heroImage && (
-			<div class="hero-wrap">
-				<img src={post.data.heroImage} alt="" loading="lazy" />
-			</div>
-		)}
 		<div class="card-body">
 			<div class="meta-row">
 				<CategoryBadge category={category} size={variant === 'compact' ? 'sm' : 'md'} />
@@ -56,18 +51,6 @@ const href = `/blogs/${post.id}/`;
 		color: inherit;
 		text-decoration: none;
 		height: 100%;
-	}
-	.hero-wrap {
-		aspect-ratio: 16 / 9;
-		overflow: hidden;
-		background: var(--surface-soft);
-	}
-	.hero-wrap img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		border-radius: 0;
-		display: block;
 	}
 	.card-body {
 		padding: var(--space-xl);
@@ -134,8 +117,5 @@ const href = `/blogs/${post.id}/`;
 	}
 	.variant-compact .card-title {
 		font-size: 1.0625rem;
-	}
-	.variant-compact .hero-wrap {
-		aspect-ratio: 2 / 1;
 	}
 </style>

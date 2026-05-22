@@ -2,7 +2,6 @@
 title: "客服数字员工的 ROI 账：从问答机器人到全链路执行"
 description: "Intercom Fin AI、沃丰、合力亿捷的案例对比。本文用真实数据测算客服 AaaS 的投入产出比，并给出三类企业的部署优先级。"
 pubDate: 2026-05-20
-heroImage: "/blog-placeholder-3.jpg"
 category: "use-cases"
 tags: ["customer-service", "digital-employee", "outcome-pricing"]
 readingTime: 10

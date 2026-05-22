@@ -2,7 +2,6 @@
 title: "结果即服务（RaaS）定价手册：从席位制到 $0.99 单次成功"
 description: "Intercom、Sierra、Klarna 把 SaaS 席位制改成按结果付费的具体合同条款是什么样？本文拆解三种主流定价结构、归因机制与谈判要点。"
 pubDate: 2026-05-21
-heroImage: "/blog-placeholder-4.jpg"
 category: "business-raas"
 tags: ["outcome-pricing", "raas", "value-sharing", "seat-license-end"]
 readingTime: 11

@@ -38,7 +38,6 @@ const { prev, next } = await getAdjacentPosts(post);
 <BaseLayout
 	title={post.data.title}
 	description={post.data.description}
-	image={post.data.heroImage}
 	withKatex={true}
 >
 	<article>
@@ -68,11 +67,6 @@ const { prev, next } = await getAdjacentPosts(post);
 					</p>
 				)}
 			</div>
-			{post.data.heroImage && (
-				<div class="hero container">
-					<img src={post.data.heroImage} alt="" />
-				</div>
-			)}
 		</header>
 
 		<div class="container layout">
@@ -88,7 +82,7 @@ const { prev, next } = await getAdjacentPosts(post);
 
 				<footer class="legal">
 					<p>
-						本文为 <strong>AaaS Insight</strong> 行业深度研究，部分案例引自厂商公开财报或学术论文，不构成投资建议。
+						本文为 <strong>AaaSChina</strong> 行业深度研究，部分案例引自厂商公开财报或学术论文，不构成投资建议。
 						转载请保留原文链接及作者署名。
 					</p>
 				</footer>
@@ -121,7 +115,7 @@ const { prev, next } = await getAdjacentPosts(post);
 
 	<CalloutCoral
 		title="不想错过下一篇深度长文？"
-		subtitle="订阅 AaaS Insight 每周一封的行业早报，提前看到关键判断。"
+		subtitle="订阅 AaaSChina 每周一封的行业早报，提前看到关键判断。"
 		ctaLabel="订阅简报"
 		ctaHref="/#newsletter"
 	/>
@@ -162,16 +156,6 @@ const { prev, next } = await getAdjacentPosts(post);
 		font-size: 0.8125rem;
 		font-style: italic;
 	}
-	.hero {
-		margin-top: var(--space-xl);
-	}
-	.hero img {
-		width: 100%;
-		max-height: 480px;
-		object-fit: cover;
-		border-radius: var(--r-lg);
-	}
-
 	.layout {
 		display: grid;
 		grid-template-columns: minmax(0, var(--container-prose)) 280px;

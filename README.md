@@ -1,64 +1,71 @@
-# Astro Starter Kit: Blog
+# AaasChina
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/templates/tree/main/astro-blog-starter-template)
+> 软件正在隐退，数字劳动力时代已来。
 
-![Astro Template Preview](https://github.com/withastro/astro/assets/2244813/ff10799f-a816-4703-b967-c78997e8323d)
+**AaasChina** 是一份专注于 **AaaS（Agent-as-a-Service / 智能体即服务）** 的中文深度内容站，覆盖从底层学术技术到上层商业模式的全链条，面向 CIO、产品负责人与一线工程师，提供高密度的行业判断。
 
-<!-- dash-content-start -->
+我们不写软文、不卖课、不打榜，只产出三类内容：
 
-Create a blog with Astro and deploy it on Cloudflare Workers as a [static website](https://developers.cloudflare.com/workers/static-assets/).
+- **深度长文** — 拆解一个范式、协议或商业模型的来龙去脉
+- **案例账本** — 用真实数据测算 AaaS 落地的 ROI、风险与对账机制
+- **威胁地图** — 覆盖 OWASP 智能体安全倡议的最新公开攻击与防御
 
-Features:
+---
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and OpenGraph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
-- ✅ Built-in Observability logging
+## 五大版块
 
-<!-- dash-content-end -->
+| 版块 | 关注的问题 |
+| --- | --- |
+| **行业前沿与代际变革** | MaaS → APaaS → AaaS 的范式跃迁、全球与中国市场格局、巨头战略布局 |
+| **技术架构与协议底座** | 四层一体架构、MCP（模型上下文协议）、A2A（智能体对智能体协议）、记忆与沙箱 |
+| **落地场景与数字员工** | 客服、营销、自动化流程的实战案例与 ROI 测算 |
+| **商业模式与 RaaS 增长** | 按结果付费、混合定价、SaaS 转型、席位制终结 |
+| **安全合规与可信治理** | 智能体四大独特威胁、Shadow AI 治理、零信任 APM 蓝图 |
 
-## Getting Started
+文章同时按 **技术 · 商业 · 行业** 三组标签横向聚合，便于按关键词检索。
 
-Outside of this repo, you can start a new project with this template using [C3](https://developers.cloudflare.com/pages/get-started/c3/) (the `create-cloudflare` CLI):
+---
 
-```bash
-npm create cloudflare@latest -- --template=cloudflare/templates/astro-blog-starter-template
-```
+## 行业数据焦点
 
-A live public deployment of this template is available at [https://astro-blog-starter-template.templates.workers.dev](https://astro-blog-starter-template.templates.workers.dev)
+我们持续追踪以下数字背后的产业逻辑：
 
-## 🚀 Project Structure
+- **2030 年 AaaS 全球市场规模将达 471 亿美元**（Grand View Research）
+- **2026 年 40% 的企业软件将具备原生智能体能力**（Gartner Predicts）
+- **Intercom Fin AI 单次成功解决付费 $0.99** — 席位制的真正终结者
+- **MaaS → AaaS 范式跃迁的全链条重写周期约 5 年**
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+---
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## 商务合作
 
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
+如果你是 **企业决策者**、**AI / Agent 厂商**，或者 **AaaS 一线从业者**，欢迎来信讨论：
 
-Any static assets, like images, can be placed in the `public/` directory.
+| 服务方向 | 适合的对象 |
+| --- | --- |
+| 企业 AaaS 选型咨询 | CIO / CTO 寻求智能体平台选型与 PoC 设计 |
+| 厂商产品深度测评 | AI / Agent 厂商需要客观技术评测或公关稿件 |
+| 闭门研讨会邀约 | 行业从业者希望共建小范围深度讨论圈 |
+| 联合署名长文 | 一线从业者、研究者愿意分享一手观察 |
 
-## 🧞 Commands
+---
 
-All commands are run from the root of the project, from a terminal:
+## 资源
 
-| Command                           | Action                                           |
-| :-------------------------------- | :----------------------------------------------- |
-| `npm install`                     | Installs dependencies                            |
-| `npm run dev`                     | Starts local dev server at `localhost:4321`      |
-| `npm run build`                   | Build your production site to `./dist/`          |
-| `npm run preview`                 | Preview your build locally, before deploying     |
-| `npm run astro ...`               | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help`         | Get help using the Astro CLI                     |
-| `npm run build && npm run deploy` | Deploy your production site to Cloudflare        |
-| `npm wrangler tail`               | View real-time logs for all Workers              |
+- **行业早报订阅** — 每周一封，覆盖范式、协议、定价与安全治理的高密度信息
+- **《2026 企业级 AaaS 落地与定价白皮书》** — 60 页深度指南，留下邮箱即可下载
 
-## 👀 Want to learn more?
+---
 
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## 联系方式
 
-## Credit
+- **商务合作邮箱**：[chenronglin@gmail.com](mailto:chenronglin@gmail.com)
+- **微信公众号**：见 [public/qrcode.jpg](public/qrcode.jpg)，早报第一时间送达
+- **个人微信**：见 [public/personal-wechat-qr.png](public/personal-wechat-qr.png)，欢迎沟通合作与选题建议
+- **网站**：[aaaschina.com](https://aaaschina.com)
 
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+> 我们的判断不一定全对，但都来自第一手公开材料与匿名访谈。欢迎质疑、补充与同行讨论。
+
+---
+
+© AaasChina · 转载请保留原文链接及作者署名

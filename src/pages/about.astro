@@ -7,13 +7,14 @@ import {
 	SITE_TITLE,
 	BUSINESS_EMAIL,
 	WECHAT_QR_PATH,
+	PERSONAL_WECHAT_QR_PATH,
 	SERVICE_TILES,
 } from '../consts';
 ---
 
 <BaseLayout
 	title="关于我们"
-	description="AaaS Insight 是一份专注于智能体即服务（AaaS）的中文深度内容站，覆盖技术、商业与安全治理三大主轴。"
+	description={`${SITE_TITLE} 是一份专注于智能体即服务（AaaS）的中文深度内容站，覆盖技术、商业与安全治理三大主轴。`}
 >
 	<section class="head">
 		<div class="container container-prose">
@@ -31,13 +32,13 @@ import {
 			</p>
 			<p>
 				<strong>{SITE_TITLE}</strong> 的存在，是因为我们相信
-				这场跃迁需要一份**独立、稠密、能让 CIO 与一线工程师同时看懂**的中文行业读物。
+				这场跃迁需要一份<strong>独立、稠密、能让 CIO 与一线工程师同时看懂</strong>的中文行业读物。
 				我们不写软文、不卖课、不打榜，只产出三类内容：
 			</p>
 			<ul>
-				<li>**深度长文**：拆解一个范式 / 协议 / 商业模型的来龙去脉</li>
-				<li>**案例账本**：用真实数据测算 AaaS 落地的 ROI、风险与对账机制</li>
-				<li>**威胁地图**：覆盖 OWASP 智能体安全倡议的最新公开攻击与防御</li>
+				<li><strong>深度长文</strong>：拆解一个范式 / 协议 / 商业模型的来龙去脉</li>
+				<li><strong>案例账本</strong>：用真实数据测算 AaaS 落地的 ROI、风险与对账机制</li>
+				<li><strong>威胁地图</strong>：覆盖 OWASP 智能体安全倡议的最新公开攻击与防御</li>
 			</ul>
 		</div>
 	</section>
@@ -70,8 +71,15 @@ import {
 				<div class="contact-card">
 					<p class="contact-label">微信公众号</p>
 					<div class="qr-block">
-						<img src={WECHAT_QR_PATH} alt="微信公众号二维码占位" />
+						<img src={WECHAT_QR_PATH} alt={`${SITE_TITLE} 微信公众号二维码`} />
 						<p class="contact-hint">扫码关注，每周早报第一时间送达。</p>
+					</div>
+				</div>
+				<div class="contact-card">
+					<p class="contact-label">个人微信</p>
+					<div class="qr-block">
+						<img src={PERSONAL_WECHAT_QR_PATH} alt="个人微信二维码" />
+						<p class="contact-hint">添加微信沟通合作、选题建议与行业交流。</p>
 					</div>
 				</div>
 			</div>
@@ -169,7 +177,7 @@ import {
 
 	.contact-grid {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: var(--space-lg);
 	}
 	.contact-card {
@@ -200,15 +208,17 @@ import {
 	}
 	.qr-block {
 		display: flex;
-		align-items: center;
+		flex-direction: column;
+		align-items: flex-start;
 		gap: var(--space-md);
 	}
 	.qr-block img {
-		width: 96px;
-		height: 96px;
-		background: var(--surface-soft);
+		width: min(100%, 196px);
+		aspect-ratio: 1;
+		background: var(--canvas);
+		border: 1px solid var(--hairline);
 		border-radius: var(--r-md);
-		object-fit: cover;
+		object-fit: contain;
 	}
 
 	.services {

@@ -5,7 +5,6 @@ import {
 	NAV_LINKS,
 	FRIEND_LINKS,
 	BUSINESS_EMAIL,
-	ICP_PLACEHOLDER,
 } from '../consts';
 import SpikeMark from './SpikeMark.astro';
 
@@ -64,7 +63,6 @@ const today = new Date();
 
 	<div class="container footer-meta">
 		<p class="copyright">© {today.getFullYear()} {SITE_TITLE}. 保留所有权利。</p>
-		<p class="icp">{ICP_PLACEHOLDER}</p>
 	</div>
 </footer>
 
@@ -125,7 +123,6 @@ const today = new Date();
 	}
 	.footer-meta {
 		display: flex;
-		justify-content: space-between;
 		margin-top: var(--space-xxl);
 		padding-top: var(--space-lg);
 		border-top: 1px solid rgba(255, 255, 255, 0.08);

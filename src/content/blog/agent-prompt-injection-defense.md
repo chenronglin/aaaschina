@@ -2,7 +2,6 @@
 title: "智能体的四大独特威胁：间接提示词注入与级联中毒防御"
 description: "智能体不是大模型，它的攻击面是大模型的超集。本文按 OWASP Agentic Security Initiative 的分类，拆解四类独有威胁与企业防御方案。"
 pubDate: 2026-05-22
-heroImage: "/blog-placeholder-5.jpg"
 category: "security-governance"
 tags: ["sandbox", "multi-agent", "mcp-protocol"]
 readingTime: 9
