@@ -1,0 +1,72 @@
+---
+import { STATS_BOARD } from '../consts';
+---
+
+<section class="stats" aria-label="数据焦点看板">
+	<div class="stats-grid">
+		{STATS_BOARD.map((s) => (
+			<div class="stat-tile">
+				<div class="stat-value">{s.value}</div>
+				<div class="stat-label">{s.label}</div>
+				<div class="stat-source">
+					{s.sourceUrl ? (
+						<a href={s.sourceUrl} target="_blank" rel="noopener noreferrer">数据来源：{s.source}</a>
+					) : (
+						<span>数据来源：{s.source}</span>
+					)}
+				</div>
+			</div>
+		))}
+	</div>
+</section>
+
+<style>
+	.stats-grid {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: var(--space-md);
+	}
+	.stat-tile {
+		padding: var(--space-xl);
+		background: var(--canvas);
+		border: 1px solid var(--hairline);
+		border-radius: var(--r-lg);
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-xs);
+	}
+	.stat-value {
+		font-family: var(--font-display);
+		font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
+		color: var(--ink);
+		letter-spacing: -0.025em;
+		line-height: 1;
+	}
+	.stat-label {
+		font-size: 0.9375rem;
+		color: var(--body);
+		line-height: 1.45;
+	}
+	.stat-source {
+		margin-top: auto;
+		font-size: 0.75rem;
+		color: var(--muted-soft);
+		padding-top: var(--space-sm);
+	}
+	.stat-source a {
+		color: var(--muted-soft);
+	}
+	.stat-source a:hover {
+		color: var(--primary);
+	}
+	@media (max-width: 960px) {
+		.stats-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+	@media (max-width: 540px) {
+		.stats-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

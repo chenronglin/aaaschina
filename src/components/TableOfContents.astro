@@ -1,0 +1,113 @@
+---
+interface Heading {
+	depth: number;
+	slug: string;
+	text: string;
+}
+
+interface Props {
+	headings: Heading[];
+}
+
+const { headings } = Astro.props;
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+{
+	toc.length > 0 && (
+		<aside class="toc" aria-label="文章目录">
+			<p class="toc-title">本文目录</p>
+			<ol class="toc-list">
+				{toc.map((h) => (
+					<li class:list={['toc-item', `depth-${h.depth}`]}>
+						<a href={`#${h.slug}`} data-toc-link={h.slug}>
+							{h.text}
+						</a>
+					</li>
+				))}
+			</ol>
+		</aside>
+	)
+}
+
+<style>
+	.toc {
+		position: sticky;
+		top: 96px;
+		padding: var(--space-lg);
+		background: var(--surface-soft);
+		border-radius: var(--r-lg);
+		font-size: 0.875rem;
+		max-height: calc(100vh - 120px);
+		overflow-y: auto;
+	}
+	.toc-title {
+		font-family: var(--font-display);
+		color: var(--ink);
+		font-size: 1rem;
+		font-weight: 500;
+		margin: 0 0 var(--space-sm) 0;
+	}
+	.toc-list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+	.toc-item.depth-3 {
+		padding-left: var(--space-md);
+	}
+	.toc-item a {
+		display: block;
+		color: var(--body);
+		line-height: 1.5;
+		padding: 2px 0;
+		border-left: 2px solid transparent;
+		padding-left: var(--space-xs);
+		margin-left: -10px;
+		transition: color 0.15s ease, border-color 0.15s ease;
+	}
+	.toc-item a:hover {
+		color: var(--primary);
+	}
+	.toc-item a.active {
+		color: var(--primary);
+		border-left-color: var(--primary);
+	}
+</style>
+
+<script>
+	const linkBySlug = new Map<string, HTMLElement>();
+	document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]').forEach((link) => {
+		const slug = link.dataset.tocLink;
+		if (slug) linkBySlug.set(slug, link);
+	});
+
+	const headings = Array.from(
+		document.querySelectorAll<HTMLElement>('article h2[id], article h3[id]')
+	);
+
+	if (headings.length > 0 && linkBySlug.size > 0) {
+		const setActive = (id: string) => {
+			linkBySlug.forEach((link, slug) => {
+				link.classList.toggle('active', slug === id);
+			});
+		};
+
+		const observer = new IntersectionObserver(
+			(entries) => {
+				const visible = entries
+					.filter((e) => e.isIntersecting)
+					.sort((a, b) => a.target.getBoundingClientRect().top - b.target.getBoundingClientRect().top);
+				if (visible[0]) {
+					setActive((visible[0].target as HTMLElement).id);
+				}
+			},
+			{ rootMargin: '-100px 0px -60% 0px', threshold: 0 }
+		);
+
+		headings.forEach((h) => observer.observe(h));
+	}
+</script>

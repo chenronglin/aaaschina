@@ -1,0 +1,72 @@
+---
+interface Props {
+	title: string;
+	subtitle?: string;
+	ctaLabel: string;
+	ctaHref: string;
+}
+
+const { title, subtitle, ctaLabel, ctaHref } = Astro.props;
+---
+
+<section class="callout">
+	<div class="container callout-inner">
+		<div class="copy">
+			<h2>{title}</h2>
+			{subtitle && <p>{subtitle}</p>}
+		</div>
+		<a href={ctaHref} class="cta">{ctaLabel}</a>
+	</div>
+</section>
+
+<style>
+	.callout {
+		margin: var(--space-section) 0 0;
+		background: var(--primary);
+		color: var(--on-primary);
+	}
+	.callout-inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-xl);
+		padding: var(--space-xxl) var(--space-lg);
+	}
+	.callout h2 {
+		color: var(--on-primary);
+		font-family: var(--font-display);
+		margin: 0 0 var(--space-xs) 0;
+		font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.5rem);
+		letter-spacing: -0.018em;
+	}
+	.callout p {
+		margin: 0;
+		color: rgba(255, 255, 255, 0.88);
+		font-size: 1rem;
+		max-width: 640px;
+	}
+	.cta {
+		flex: 0 0 auto;
+		display: inline-flex;
+		align-items: center;
+		height: 48px;
+		padding: 0 var(--space-xl);
+		background: var(--canvas);
+		color: var(--ink);
+		border-radius: var(--r-md);
+		font-weight: 500;
+		font-size: 0.9375rem;
+		transition: transform 0.15s ease, background 0.15s ease;
+	}
+	.cta:hover {
+		background: var(--surface-cream-strong);
+		color: var(--ink);
+		transform: translateY(-1px);
+	}
+	@media (max-width: 720px) {
+		.callout-inner {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+	}
+</style>

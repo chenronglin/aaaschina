@@ -1,50 +1,184 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StatsBoard from '../components/StatsBoard.astro';
+import FeaturedPost from '../components/FeaturedPost.astro';
+import PostCard from '../components/PostCard.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
+import CalloutCoral from '../components/CalloutCoral.astro';
+import { SITE_TITLE, SITE_DESCRIPTION, FEATURED_POST_SLUG } from '../consts';
+import { getAllPosts, getFeaturedPost } from '../data/taxonomy';
+
+const featured = await getFeaturedPost(FEATURED_POST_SLUG);
+const latest = (await getAllPosts())
+	.filter((p) => !featured || p.id !== featured.id)
+	.slice(0, 6);
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to build
-				a personal website, blog, or portfolio with Astro.
+<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
+	<section class="hero">
+		<div class="container hero-inner">
+			<p class="kicker">AaaS · 智能体即服务洞察</p>
+			<h1 class="display">软件正在隐退，<br />数字劳动力时代已来。</h1>
+			<p class="lead">
+				我们专注于 AaaS 的技术架构、商业模式、落地实战与安全治理，
+				为 CIO、产品负责人与一线工程师提供高密度行业判断。
 			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to <a href="https://docs.astro.build/"
-					>read the docs
-				</a> or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out <a
-					href="https://github.com/Charca/astro-blog-template"
-					>astro-blog-template
-				</a> by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
-</html>
+			<div class="hero-cta">
+				<a href="/blogs" class="primary">阅读最新洞察</a>
+				<a href="#newsletter" class="secondary">订阅简报</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="container">
+			<div class="band-head">
+				<h2>行业数据焦点</h2>
+				<p class="band-sub">来自 Gartner、Grand View Research、厂商公开财报的关键数字。</p>
+			</div>
+			<StatsBoard />
+		</div>
+	</section>
+
+	{featured && (
+		<section class="band">
+			<div class="container">
+				<div class="band-head">
+					<h2>本期精选</h2>
+				</div>
+				<FeaturedPost post={featured} />
+			</div>
+		</section>
+	)}
+
+	<section class="band">
+		<div class="container">
+			<div class="band-head row">
+				<h2>最新文章</h2>
+				<a href="/blogs" class="more">查看全部 →</a>
+			</div>
+			<div class="grid-3">
+				{latest.map((post) => <PostCard post={post} />)}
+			</div>
+		</div>
+	</section>
+
+	<section id="newsletter" class="band">
+		<div class="container container-narrow">
+			<NewsletterSignup variant="card" />
+		</div>
+	</section>
+
+	<CalloutCoral
+		title="想和我们一起观察 AaaS 的下一个十年？"
+		subtitle="留下邮箱获取《2026 企业级 AaaS 落地与定价白皮书》，并加入闭门研讨会候补名单。"
+		ctaLabel="访问关于我们"
+		ctaHref="/about#whitepaper"
+	/>
+</BaseLayout>
+
+<style>
+	.hero {
+		padding: var(--space-section) 0 var(--space-xxl);
+	}
+	.hero-inner {
+		max-width: 880px;
+	}
+	.kicker {
+		margin: 0 0 var(--space-md) 0;
+		font-size: 0.75rem;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--primary);
+	}
+	.display {
+		font-family: var(--font-display);
+		font-size: clamp(2.5rem, 1.8rem + 4vw, 4.5rem);
+		line-height: 1.05;
+		letter-spacing: -0.035em;
+		color: var(--ink);
+		margin: 0 0 var(--space-lg) 0;
+	}
+	.lead {
+		font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+		color: var(--body);
+		max-width: 640px;
+		line-height: 1.65;
+	}
+	.hero-cta {
+		display: flex;
+		gap: var(--space-sm);
+		margin-top: var(--space-xl);
+		flex-wrap: wrap;
+	}
+	.hero-cta .primary {
+		display: inline-flex;
+		align-items: center;
+		height: 48px;
+		padding: 0 var(--space-xl);
+		background: var(--primary);
+		color: var(--on-primary);
+		border-radius: var(--r-md);
+		font-weight: 500;
+	}
+	.hero-cta .primary:hover {
+		background: var(--primary-active);
+		color: var(--on-primary);
+	}
+	.hero-cta .secondary {
+		display: inline-flex;
+		align-items: center;
+		height: 48px;
+		padding: 0 var(--space-xl);
+		background: var(--canvas);
+		color: var(--ink);
+		border: 1px solid var(--hairline);
+		border-radius: var(--r-md);
+		font-weight: 500;
+	}
+	.hero-cta .secondary:hover {
+		background: var(--surface-card);
+	}
+
+	.band {
+		padding: var(--space-section) 0 0;
+	}
+	.band-head {
+		margin-bottom: var(--space-xl);
+	}
+	.band-head h2 {
+		font-family: var(--font-display);
+		font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+		letter-spacing: -0.018em;
+		margin: 0;
+	}
+	.band-sub {
+		margin: var(--space-xs) 0 0;
+		color: var(--muted);
+	}
+	.row {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+	}
+	.more {
+		color: var(--primary);
+		font-size: 0.9375rem;
+		font-weight: 500;
+	}
+	.grid-3 {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: var(--space-lg);
+	}
+	@media (max-width: 960px) {
+		.grid-3 {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+	@media (max-width: 640px) {
+		.grid-3 {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

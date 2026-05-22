@@ -1,0 +1,57 @@
+---
+import { CATEGORIES } from '../data/taxonomy';
+
+interface Props {
+	currentSlug?: string | 'all';
+}
+
+const { currentSlug = 'all' } = Astro.props;
+---
+
+<div class="tabs" role="tablist" aria-label="按版块筛选">
+	<a
+		href="/blogs"
+		role="tab"
+		aria-selected={currentSlug === 'all'}
+		class:list={['tab', { active: currentSlug === 'all' }]}
+	>
+		全部
+	</a>
+	{CATEGORIES.map((c) => (
+		<a
+			href={`/categories/${c.slug}`}
+			role="tab"
+			aria-selected={currentSlug === c.slug}
+			class:list={['tab', { active: currentSlug === c.slug }]}
+		>
+			{c.shortLabel}
+		</a>
+	))}
+</div>
+
+<style>
+	.tabs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-xs);
+		padding: var(--space-xs);
+		background: var(--surface-soft);
+		border-radius: var(--r-md);
+		width: fit-content;
+		max-width: 100%;
+	}
+	.tab {
+		padding: 8px 14px;
+		font-size: 0.875rem;
+		color: var(--muted);
+		border-radius: var(--r-md);
+		transition: background 0.15s ease, color 0.15s ease;
+	}
+	.tab:hover {
+		color: var(--ink);
+	}
+	.tab.active {
+		background: var(--surface-card);
+		color: var(--ink);
+	}
+</style>

@@ -1,0 +1,297 @@
+---
+import { type CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import CategoryBadge from '../../components/CategoryBadge.astro';
+import TagPill from '../../components/TagPill.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import RelatedPosts from '../../components/RelatedPosts.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import CalloutCoral from '../../components/CalloutCoral.astro';
+import {
+	getAllPosts,
+	getCategoryBySlug,
+	getReadingTime,
+	getRelatedPosts,
+	getAdjacentPosts,
+} from '../../data/taxonomy';
+
+export async function getStaticPaths() {
+	const posts = await getAllPosts();
+	return posts.map((post) => ({
+		params: { slug: post.id },
+		props: post,
+	}));
+}
+
+type Props = CollectionEntry<'blog'>;
+const post = Astro.props;
+const { Content, headings } = await render(post);
+
+const category = getCategoryBySlug(post.data.category)!;
+const readingTime = getReadingTime(post.body, post.data.readingTime);
+const related = await getRelatedPosts(post, 3);
+const { prev, next } = await getAdjacentPosts(post);
+---
+
+<BaseLayout
+	title={post.data.title}
+	description={post.data.description}
+	image={post.data.heroImage}
+	withKatex={true}
+>
+	<article>
+		<div class="container">
+			<Breadcrumb items={[
+				{ label: '首页', href: '/' },
+				{ label: '行业博客', href: '/blogs' },
+				{ label: category.shortLabel, href: `/categories/${category.slug}` },
+				{ label: post.data.title },
+			]} />
+		</div>
+
+		<header class="post-head">
+			<div class="container container-prose">
+				<div class="meta-top">
+					<CategoryBadge category={category} asLink />
+					<span class="dot">·</span>
+					<FormattedDate date={post.data.pubDate} />
+					<span class="dot">·</span>
+					<span>{readingTime} 分钟阅读</span>
+				</div>
+				<h1>{post.data.title}</h1>
+				<p class="excerpt">{post.data.description}</p>
+				{post.data.updatedDate && (
+					<p class="updated">
+						最后更新于 <FormattedDate date={post.data.updatedDate} />
+					</p>
+				)}
+			</div>
+			{post.data.heroImage && (
+				<div class="hero container">
+					<img src={post.data.heroImage} alt="" />
+				</div>
+			)}
+		</header>
+
+		<div class="container layout">
+			<div class="prose">
+				<Content />
+
+				{post.data.tags.length > 0 && (
+					<div class="tags">
+						<span class="tags-label">标签：</span>
+						{post.data.tags.map((t) => <TagPill slug={t} size="sm" />)}
+					</div>
+				)}
+
+				<footer class="legal">
+					<p>
+						本文为 <strong>AaaS Insight</strong> 行业深度研究，部分案例引自厂商公开财报或学术论文，不构成投资建议。
+						转载请保留原文链接及作者署名。
+					</p>
+				</footer>
+
+				{(prev || next) && (
+					<nav class="adjacent" aria-label="上下文章">
+						{prev && (
+							<a class="prev" href={`/blogs/${prev.id}/`}>
+								<span class="dir">← 上一篇</span>
+								<span class="ttl">{prev.data.title}</span>
+							</a>
+						)}
+						{next && (
+							<a class="next" href={`/blogs/${next.id}/`}>
+								<span class="dir">下一篇 →</span>
+								<span class="ttl">{next.data.title}</span>
+							</a>
+						)}
+					</nav>
+				)}
+
+				<RelatedPosts posts={related} />
+			</div>
+
+			<aside class="aside">
+				<TableOfContents headings={headings} />
+			</aside>
+		</div>
+	</article>
+
+	<CalloutCoral
+		title="不想错过下一篇深度长文？"
+		subtitle="订阅 AaaS Insight 每周一封的行业早报，提前看到关键判断。"
+		ctaLabel="订阅简报"
+		ctaHref="/#newsletter"
+	/>
+</BaseLayout>
+
+<style>
+	.post-head {
+		padding: var(--space-xxl) 0 var(--space-lg);
+	}
+	.meta-top {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-xs);
+		color: var(--muted);
+		font-size: 0.875rem;
+		margin: var(--space-md) 0;
+	}
+	.dot {
+		color: var(--muted-soft);
+	}
+	.post-head h1 {
+		font-family: var(--font-display);
+		font-size: clamp(2rem, 1.5rem + 2.4vw, 3.5rem);
+		line-height: 1.1;
+		letter-spacing: -0.028em;
+		margin: 0 0 var(--space-md) 0;
+	}
+	.excerpt {
+		color: var(--body-strong);
+		font-size: 1.0625rem;
+		line-height: 1.6;
+		margin: 0;
+	}
+	.updated {
+		margin-top: var(--space-sm);
+		color: var(--muted);
+		font-size: 0.8125rem;
+		font-style: italic;
+	}
+	.hero {
+		margin-top: var(--space-xl);
+	}
+	.hero img {
+		width: 100%;
+		max-height: 480px;
+		object-fit: cover;
+		border-radius: var(--r-lg);
+	}
+
+	.layout {
+		display: grid;
+		grid-template-columns: minmax(0, var(--container-prose)) 280px;
+		gap: var(--space-xxl);
+		justify-content: center;
+		padding: var(--space-xl) var(--space-lg);
+	}
+	.prose {
+		min-width: 0;
+		color: var(--body);
+		font-size: 1.0625rem;
+		line-height: 1.85;
+	}
+	.prose :global(h2) {
+		margin-top: var(--space-xxl);
+		font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem);
+		scroll-margin-top: 96px;
+	}
+	.prose :global(h3) {
+		margin-top: var(--space-xl);
+		font-size: 1.25rem;
+		scroll-margin-top: 96px;
+	}
+	.prose :global(p) {
+		margin: 0 0 var(--space-lg) 0;
+	}
+	.prose :global(ul),
+	.prose :global(ol) {
+		margin-bottom: var(--space-lg);
+	}
+	.prose :global(blockquote) {
+		margin: var(--space-lg) 0;
+	}
+	.prose :global(.katex-display) {
+		overflow-x: auto;
+		padding: var(--space-md) 0;
+	}
+
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-xs);
+		margin-top: var(--space-xl);
+		padding-top: var(--space-lg);
+		border-top: 1px solid var(--hairline);
+	}
+	.tags-label {
+		color: var(--muted);
+		font-size: 0.875rem;
+	}
+	.legal {
+		margin-top: var(--space-xl);
+		padding: var(--space-lg);
+		background: var(--surface-soft);
+		border-radius: var(--r-md);
+		color: var(--muted);
+		font-size: 0.875rem;
+		line-height: 1.6;
+	}
+	.legal p {
+		margin: 0;
+	}
+	.legal strong {
+		color: var(--ink);
+	}
+
+	.adjacent {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--space-md);
+		margin-top: var(--space-xxl);
+	}
+	.adjacent a {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-xs);
+		padding: var(--space-lg);
+		background: var(--surface-card);
+		border-radius: var(--r-lg);
+		color: var(--ink);
+		text-decoration: none;
+		transition: transform 0.15s ease;
+	}
+	.adjacent a:hover {
+		transform: translateY(-1px);
+		color: var(--ink);
+	}
+	.adjacent .next {
+		text-align: right;
+	}
+	.adjacent .dir {
+		font-size: 0.75rem;
+		color: var(--primary);
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+	.adjacent .ttl {
+		font-family: var(--font-display);
+		font-size: 1.0625rem;
+		line-height: 1.3;
+		color: var(--ink);
+	}
+
+	.aside {
+		min-width: 0;
+	}
+
+	@media (max-width: 960px) {
+		.layout {
+			grid-template-columns: 1fr;
+		}
+		.aside {
+			display: none;
+		}
+		.adjacent {
+			grid-template-columns: 1fr;
+		}
+		.adjacent .next {
+			text-align: left;
+		}
+	}
+</style>

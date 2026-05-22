@@ -1,0 +1,141 @@
+---
+import { NEWSLETTER } from '../consts';
+
+interface Props {
+	variant?: 'card' | 'inline';
+}
+
+const { variant = 'card' } = Astro.props;
+---
+
+<form class:list={['newsletter', `variant-${variant}`]} data-newsletter-form>
+	{variant === 'card' && (
+		<div class="copy">
+			<h3>{NEWSLETTER.title}</h3>
+			<p>{NEWSLETTER.subtitle}</p>
+		</div>
+	)}
+	<div class="row">
+		<label class="sr-only" for="newsletter-email">邮箱地址</label>
+		<input
+			id="newsletter-email"
+			type="email"
+			name="email"
+			required
+			placeholder="you@company.com"
+			autocomplete="email"
+		/>
+		<button type="submit">立即订阅</button>
+	</div>
+	<p class="hint">仅用于发送行业早报，可随时退订。</p>
+	<div class="toast" role="status" aria-live="polite" hidden>订阅请求已发出 ✓</div>
+</form>
+
+<style>
+	.newsletter {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-sm);
+		position: relative;
+	}
+	.newsletter.variant-card {
+		padding: var(--space-xl);
+		background: var(--surface-card);
+		border-radius: var(--r-lg);
+	}
+	.newsletter .copy h3 {
+		font-family: var(--font-display);
+		font-size: 1.5rem;
+		margin: 0 0 var(--space-xs) 0;
+	}
+	.newsletter .copy p {
+		margin: 0;
+		color: var(--body);
+		font-size: 0.9375rem;
+	}
+	.row {
+		display: flex;
+		gap: var(--space-xs);
+		flex-wrap: wrap;
+	}
+	.row input {
+		flex: 1 1 220px;
+		height: 40px;
+		padding: 0 var(--space-md);
+		background: var(--canvas);
+		border: 1px solid var(--hairline);
+		border-radius: var(--r-md);
+		color: var(--ink);
+		outline: none;
+	}
+	.row input:focus {
+		border-color: var(--primary);
+		box-shadow: 0 0 0 3px rgba(204, 120, 92, 0.18);
+	}
+	.row button {
+		height: 40px;
+		padding: 0 var(--space-lg);
+		background: var(--primary);
+		color: var(--on-primary);
+		border: none;
+		border-radius: var(--r-md);
+		font-weight: 500;
+		cursor: pointer;
+		transition: background 0.15s ease;
+	}
+	.row button:hover {
+		background: var(--primary-active);
+	}
+	.hint {
+		margin: 0;
+		font-size: 0.8125rem;
+		color: var(--muted);
+	}
+	.toast {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: -56px;
+		padding: var(--space-sm) var(--space-md);
+		background: var(--surface-dark);
+		color: var(--on-dark);
+		border-radius: var(--r-md);
+		font-size: 0.875rem;
+		text-align: center;
+		opacity: 0;
+		transform: translateY(6px);
+		transition: opacity 0.2s ease, transform 0.2s ease;
+		pointer-events: none;
+	}
+	.toast.show {
+		opacity: 1;
+		transform: translateY(0);
+	}
+</style>
+
+<script>
+	const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+	document.querySelectorAll<HTMLFormElement>('[data-newsletter-form]').forEach((form) => {
+		form.addEventListener('submit', (e) => {
+			e.preventDefault();
+			const input = form.querySelector<HTMLInputElement>('input[type=email]');
+			const toast = form.querySelector<HTMLElement>('.toast');
+			if (!input || !toast) return;
+			const email = input.value.trim();
+			if (!EMAIL_RE.test(email)) {
+				toast.textContent = '请填写有效邮箱';
+			} else {
+				// eslint-disable-next-line no-console
+				console.log('[newsletter stub] subscribe:', email);
+				toast.textContent = '订阅请求已发出 ✓';
+				input.value = '';
+			}
+			toast.hidden = false;
+			toast.classList.add('show');
+			window.setTimeout(() => {
+				toast.classList.remove('show');
+				window.setTimeout(() => { toast.hidden = true; }, 200);
+			}, 2400);
+		});
+	});
+</script>

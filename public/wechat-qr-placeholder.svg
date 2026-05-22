@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+	<rect width="192" height="192" fill="#efe9de" rx="12" />
+	<g fill="#181715">
+		<rect x="32" y="32" width="48" height="48" />
+		<rect x="40" y="40" width="32" height="32" fill="#efe9de" />
+		<rect x="48" y="48" width="16" height="16" />
+		<rect x="112" y="32" width="48" height="48" />
+		<rect x="120" y="40" width="32" height="32" fill="#efe9de" />
+		<rect x="128" y="48" width="16" height="16" />
+		<rect x="32" y="112" width="48" height="48" />
+		<rect x="40" y="120" width="32" height="32" fill="#efe9de" />
+		<rect x="48" y="128" width="16" height="16" />
+		<rect x="96" y="96" width="16" height="16" />
+		<rect x="128" y="96" width="16" height="16" />
+		<rect x="112" y="112" width="16" height="16" />
+		<rect x="96" y="128" width="16" height="16" />
+		<rect x="144" y="128" width="16" height="16" />
+		<rect x="112" y="144" width="16" height="16" />
+		<rect x="144" y="144" width="16" height="16" />
+	</g>
+	<text x="96" y="178" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#6c6a64">WeChat QR Placeholder</text>
+</svg>

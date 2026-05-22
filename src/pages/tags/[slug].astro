@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import TagCloud from '../../components/TagCloud.astro';
+import WhitepaperDownload from '../../components/WhitepaperDownload.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import {
+	getAllTagsWithCount,
+	getPostsByTag,
+	getTagLabel,
+} from '../../data/taxonomy';
+
+export async function getStaticPaths() {
+	const tags = await getAllTagsWithCount();
+	return tags.map((t) => ({
+		params: { slug: t.slug },
+		props: { tagSlug: t.slug, tagLabel: t.zhLabel, count: t.count },
+	}));
+}
+
+const { tagSlug, tagLabel, count } = Astro.props;
+const posts = await getPostsByTag(tagSlug);
+const pageTitle = `#${tagLabel} 标签`;
+const pageDesc = `所有标记为 #${tagLabel} 的 AaaS 深度文章，共 ${count} 篇。`;
+const displayLabel = getTagLabel(tagSlug);
+---
+
+<BaseLayout title={pageTitle} description={pageDesc}>
+	<section class="head">
+		<div class="container">
+			<Breadcrumb items={[
+				{ label: '首页', href: '/' },
+				{ label: '行业博客', href: '/blogs' },
+				{ label: `#${displayLabel}` },
+			]} />
+			<p class="kicker">标签</p>
+			<h1><span class="hash">#</span>{displayLabel}</h1>
+			<p class="lead">共 {count} 篇文章。</p>
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="container layout">
+			<div class="main">
+				{posts.length === 0 ? (
+					<p class="empty">该标签暂无文章。</p>
+				) : (
+					<div class="grid">
+						{posts.map((p) => <PostCard post={p} />)}
+					</div>
+				)}
+			</div>
+			<aside class="side">
+				<TagCloud currentSlug={tagSlug} />
+				<WhitepaperDownload />
+			</aside>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.head {
+		padding: var(--space-xxl) 0 var(--space-lg);
+	}
+	.head h1 {
+		font-family: var(--font-display);
+		font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+		letter-spacing: -0.025em;
+		margin: var(--space-sm) 0;
+	}
+	.hash {
+		color: var(--primary);
+	}
+	.kicker {
+		font-size: 0.75rem;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--primary);
+		margin: var(--space-md) 0 0 0;
+	}
+	.lead {
+		color: var(--muted);
+		margin: 0;
+	}
+	.band {
+		padding: var(--space-xl) 0;
+	}
+	.layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 320px;
+		gap: var(--space-xl);
+		align-items: start;
+	}
+	.side {
+		position: sticky;
+		top: 96px;
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-lg);
+	}
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: var(--space-lg);
+	}
+	.empty {
+		color: var(--muted);
+	}
+	@media (max-width: 1080px) {
+		.grid {
+			grid-template-columns: 1fr;
+		}
+	}
+	@media (max-width: 960px) {
+		.layout {
+			grid-template-columns: 1fr;
+		}
+		.side {
+			position: static;
+		}
+	}
+</style>

@@ -1,62 +1,243 @@
 ---
-import Layout from '../layouts/BlogPost.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WhitepaperDownload from '../components/WhitepaperDownload.astro';
+import CalloutCoral from '../components/CalloutCoral.astro';
+import SpikeMark from '../components/SpikeMark.astro';
+import {
+	SITE_TITLE,
+	BUSINESS_EMAIL,
+	WECHAT_QR_PATH,
+	SERVICE_TILES,
+} from '../consts';
 ---
 
-<Layout
-	title="About Me"
-	description="Lorem ipsum dolor sit amet"
-	pubDate={new Date('August 08 2021')}
-	heroImage="/blog-placeholder-about.jpg"
+<BaseLayout
+	title="关于我们"
+	description="AaaS Insight 是一份专注于智能体即服务（AaaS）的中文深度内容站，覆盖技术、商业与安全治理三大主轴。"
 >
-	<p>
-		Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-		labore et dolore magna aliqua. Vitae ultricies leo integer malesuada nunc vel risus commodo
-		viverra. Adipiscing enim eu turpis egestas pretium. Euismod elementum nisi quis eleifend quam
-		adipiscing. In hac habitasse platea dictumst vestibulum. Sagittis purus sit amet volutpat. Netus
-		et malesuada fames ac turpis egestas. Eget magna fermentum iaculis eu non diam phasellus
-		vestibulum lorem. Varius sit amet mattis vulputate enim. Habitasse platea dictumst quisque
-		sagittis. Integer quis auctor elit sed vulputate mi. Dictumst quisque sagittis purus sit amet.
-	</p>
+	<section class="head">
+		<div class="container container-prose">
+			<p class="kicker">关于 {SITE_TITLE}</p>
+			<h1>建站初心</h1>
+		</div>
+	</section>
 
-	<p>
-		Morbi tristique senectus et netus. Id semper risus in hendrerit gravida rutrum quisque non
-		tellus. Habitasse platea dictumst quisque sagittis purus sit amet. Tellus molestie nunc non
-		blandit massa. Cursus vitae congue mauris rhoncus. Accumsan tortor posuere ac ut. Fringilla urna
-		porttitor rhoncus dolor. Elit ullamcorper dignissim cras tincidunt lobortis. In cursus turpis
-		massa tincidunt dui ut ornare lectus. Integer feugiat scelerisque varius morbi enim nunc.
-		Bibendum neque egestas congue quisque egestas diam. Cras ornare arcu dui vivamus arcu felis
-		bibendum. Dignissim suspendisse in est ante in nibh mauris. Sed tempus urna et pharetra pharetra
-		massa massa ultricies mi.
-	</p>
+	<section class="band">
+		<div class="container container-prose mission">
+			<p class="lead">
+				2026 年是企业软件被大模型重写的真正起点。
+				MaaS、APaaS、AaaS 三层范式的边界正在消失，
+				而席位制、按结果付费、价值分享计费的商业边界也在重新画线。
+			</p>
+			<p>
+				<strong>{SITE_TITLE}</strong> 的存在，是因为我们相信
+				这场跃迁需要一份**独立、稠密、能让 CIO 与一线工程师同时看懂**的中文行业读物。
+				我们不写软文、不卖课、不打榜，只产出三类内容：
+			</p>
+			<ul>
+				<li>**深度长文**：拆解一个范式 / 协议 / 商业模型的来龙去脉</li>
+				<li>**案例账本**：用真实数据测算 AaaS 落地的 ROI、风险与对账机制</li>
+				<li>**威胁地图**：覆盖 OWASP 智能体安全倡议的最新公开攻击与防御</li>
+			</ul>
+		</div>
+	</section>
 
-	<p>
-		Mollis nunc sed id semper risus in. Convallis a cras semper auctor neque. Diam sit amet nisl
-		suscipit. Lacus viverra vitae congue eu consequat ac felis donec. Egestas integer eget aliquet
-		nibh praesent tristique magna sit amet. Eget magna fermentum iaculis eu non diam. In vitae
-		turpis massa sed elementum. Tristique et egestas quis ipsum suspendisse ultrices. Eget lorem
-		dolor sed viverra ipsum. Vel turpis nunc eget lorem dolor sed viverra. Posuere ac ut consequat
-		semper viverra nam. Laoreet suspendisse interdum consectetur libero id faucibus. Diam phasellus
-		vestibulum lorem sed risus ultricies tristique. Rhoncus dolor purus non enim praesent elementum
-		facilisis. Ultrices tincidunt arcu non sodales neque. Tempus egestas sed sed risus pretium quam
-		vulputate. Viverra suspendisse potenti nullam ac tortor vitae purus faucibus ornare. Fringilla
-		urna porttitor rhoncus dolor purus non. Amet dictum sit amet justo donec enim.
-	</p>
+	<section class="band">
+		<div class="container">
+			<div class="persona">
+				<div class="persona-mark"><SpikeMark size={32} color="var(--primary)" /></div>
+				<div class="persona-body">
+					<p class="role">深耕 AI 产业的科技主笔 · 智能体架构观察者</p>
+					<p>
+						长期跟踪 Anthropic、OpenAI、Google DeepMind 的产品与协议演进；
+						在 Cloudflare、华为云、阿里云等基础设施侧也保持一线沟通。
+						我们的判断不一定全对，但都来自第一手公开材料与匿名访谈。
+					</p>
+				</div>
+			</div>
+		</div>
+	</section>
 
-	<p>
-		Mattis ullamcorper velit sed ullamcorper morbi tincidunt. Tortor posuere ac ut consequat semper
-		viverra. Tellus mauris a diam maecenas sed enim ut sem viverra. Venenatis urna cursus eget nunc
-		scelerisque viverra mauris in. Arcu ac tortor dignissim convallis aenean et tortor at. Curabitur
-		gravida arcu ac tortor dignissim convallis aenean et tortor. Egestas tellus rutrum tellus
-		pellentesque eu. Fusce ut placerat orci nulla pellentesque dignissim enim sit amet. Ut enim
-		blandit volutpat maecenas volutpat blandit aliquam etiam. Id donec ultrices tincidunt arcu. Id
-		cursus metus aliquam eleifend mi.
-	</p>
+	<section id="contact" class="band">
+		<div class="container">
+			<h2 class="band-title">联系方式</h2>
+			<div class="contact-grid">
+				<div class="contact-card">
+					<p class="contact-label">商务合作邮箱</p>
+					<a class="contact-value" href={`mailto:${BUSINESS_EMAIL}`}>{BUSINESS_EMAIL}</a>
+					<p class="contact-hint">咨询、测评、研讨会邀约请发邮件并标注主题。</p>
+				</div>
+				<div class="contact-card">
+					<p class="contact-label">微信公众号</p>
+					<div class="qr-block">
+						<img src={WECHAT_QR_PATH} alt="微信公众号二维码占位" />
+						<p class="contact-hint">扫码关注，每周早报第一时间送达。</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
 
-	<p>
-		Tempus quam pellentesque nec nam aliquam sem. Risus at ultrices mi tempus imperdiet. Id porta
-		nibh venenatis cras sed felis eget velit. Ipsum a arcu cursus vitae. Facilisis magna etiam
-		tempor orci eu lobortis elementum. Tincidunt dui ut ornare lectus sit. Quisque non tellus orci
-		ac. Blandit libero volutpat sed cras. Nec tincidunt praesent semper feugiat nibh sed pulvinar
-		proin gravida. Egestas integer eget aliquet nibh praesent tristique magna.
-	</p>
-</Layout>
+	<section class="band">
+		<div class="container">
+			<h2 class="band-title">商务合作</h2>
+			<p class="band-sub">三类我们最常被问起的服务：</p>
+			<div class="services">
+				{SERVICE_TILES.map((s) => (
+					<div class="service-card">
+						<h3>{s.title}</h3>
+						<p>{s.description}</p>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="container container-narrow">
+			<WhitepaperDownload />
+		</div>
+	</section>
+
+	<CalloutCoral
+		title="想成为内容合作者？"
+		subtitle="如果你是 AaaS 一线从业者、研究者或厂商代表，欢迎来信讨论联合署名长文。"
+		ctaLabel={`写信给 ${BUSINESS_EMAIL}`}
+		ctaHref={`mailto:${BUSINESS_EMAIL}`}
+	/>
+</BaseLayout>
+
+<style>
+	.head {
+		padding: var(--space-xxl) 0 var(--space-md);
+	}
+	.head h1 {
+		font-family: var(--font-display);
+		font-size: clamp(2rem, 1.6rem + 2vw, 3rem);
+		letter-spacing: -0.025em;
+		margin: var(--space-sm) 0 0;
+	}
+	.kicker {
+		font-size: 0.75rem;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--primary);
+		margin: 0;
+	}
+	.band {
+		padding: var(--space-xl) 0;
+	}
+	.band-title {
+		font-family: var(--font-display);
+		font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+		margin: 0 0 var(--space-sm) 0;
+	}
+	.band-sub {
+		color: var(--muted);
+		margin: 0 0 var(--space-lg) 0;
+	}
+
+	.mission .lead {
+		font-size: 1.125rem;
+		color: var(--body-strong);
+		line-height: 1.7;
+		margin-bottom: var(--space-lg);
+	}
+	.mission p {
+		line-height: 1.75;
+	}
+
+	.persona {
+		display: flex;
+		gap: var(--space-lg);
+		padding: var(--space-xl);
+		background: var(--surface-card);
+		border-radius: var(--r-lg);
+	}
+	.persona-mark {
+		flex: 0 0 auto;
+	}
+	.persona-body {
+		flex: 1;
+	}
+	.role {
+		font-family: var(--font-display);
+		font-size: 1.25rem;
+		color: var(--ink);
+		margin: 0 0 var(--space-xs) 0;
+	}
+
+	.contact-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--space-lg);
+	}
+	.contact-card {
+		padding: var(--space-xl);
+		background: var(--canvas);
+		border: 1px solid var(--hairline);
+		border-radius: var(--r-lg);
+	}
+	.contact-label {
+		font-size: 0.6875rem;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--muted);
+		margin: 0 0 var(--space-xs) 0;
+	}
+	.contact-value {
+		font-family: var(--font-display);
+		font-size: 1.25rem;
+		color: var(--ink);
+	}
+	.contact-value:hover {
+		color: var(--primary);
+	}
+	.contact-hint {
+		margin-top: var(--space-sm);
+		color: var(--muted);
+		font-size: 0.875rem;
+	}
+	.qr-block {
+		display: flex;
+		align-items: center;
+		gap: var(--space-md);
+	}
+	.qr-block img {
+		width: 96px;
+		height: 96px;
+		background: var(--surface-soft);
+		border-radius: var(--r-md);
+		object-fit: cover;
+	}
+
+	.services {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: var(--space-lg);
+	}
+	.service-card {
+		padding: var(--space-xl);
+		background: var(--surface-card);
+		border-radius: var(--r-lg);
+	}
+	.service-card h3 {
+		font-family: var(--font-display);
+		font-size: 1.25rem;
+		color: var(--ink);
+		margin: 0 0 var(--space-sm) 0;
+	}
+	.service-card p {
+		margin: 0;
+		color: var(--body);
+		font-size: 0.9375rem;
+		line-height: 1.6;
+	}
+
+	@media (max-width: 880px) {
+		.contact-grid,
+		.services {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

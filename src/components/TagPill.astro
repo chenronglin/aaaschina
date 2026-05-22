@@ -1,0 +1,50 @@
+---
+import { getTagLabel } from '../data/taxonomy';
+
+interface Props {
+	slug: string;
+	count?: number;
+	size?: 'sm' | 'md';
+}
+
+const { slug, count, size = 'md' } = Astro.props;
+const label = getTagLabel(slug);
+---
+
+<a href={`/tags/${slug}`} class:list={['tag-pill', `size-${size}`]}>
+	<span class="hash">#</span>{label}{count !== undefined && <span class="count">{count}</span>}
+</a>
+
+<style>
+	.tag-pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		background: var(--surface-card);
+		color: var(--ink);
+		border-radius: var(--r-pill);
+		font-weight: 500;
+		transition: background 0.15s ease, color 0.15s ease;
+	}
+	.tag-pill.size-md {
+		padding: 4px 12px;
+		font-size: 0.8125rem;
+	}
+	.tag-pill.size-sm {
+		padding: 3px 10px;
+		font-size: 0.75rem;
+	}
+	.tag-pill:hover {
+		background: var(--surface-cream-strong);
+		color: var(--primary);
+	}
+	.hash {
+		color: var(--muted);
+		font-weight: 400;
+	}
+	.count {
+		color: var(--muted);
+		font-weight: 400;
+		margin-left: 4px;
+	}
+</style>

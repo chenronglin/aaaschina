@@ -1,0 +1,64 @@
+---
+import type { Category } from '../data/taxonomy';
+
+interface Props {
+	category: Category;
+	size?: 'sm' | 'md';
+	asLink?: boolean;
+}
+
+const { category, size = 'md', asLink = false } = Astro.props;
+const Tag = asLink ? 'a' : 'span';
+const href = asLink ? `/categories/${category.slug}` : undefined;
+---
+
+<Tag
+	class:list={['cat-badge', `accent-${category.accent}`, `size-${size}`]}
+	href={href}
+>
+	{category.shortLabel}
+</Tag>
+
+<style>
+	.cat-badge {
+		display: inline-flex;
+		align-items: center;
+		font-family: var(--font-body);
+		font-weight: 500;
+		border-radius: var(--r-pill);
+		letter-spacing: 0.04em;
+		transition: opacity 0.15s ease;
+	}
+	.cat-badge.size-md {
+		padding: 4px 12px;
+		font-size: 0.75rem;
+	}
+	.cat-badge.size-sm {
+		padding: 2px 10px;
+		font-size: 0.6875rem;
+	}
+	a.cat-badge:hover {
+		opacity: 0.85;
+	}
+
+	.accent-coral {
+		background: var(--primary);
+		color: var(--on-primary);
+	}
+	.accent-teal {
+		background: var(--accent-teal);
+		color: #0d2723;
+	}
+	.accent-amber {
+		background: var(--accent-amber);
+		color: #3a2410;
+	}
+	.accent-ink {
+		background: var(--surface-dark);
+		color: var(--on-dark);
+	}
+	.accent-sand {
+		background: var(--surface-cream-strong);
+		color: var(--ink);
+	}
+</style>

@@ -1,0 +1,72 @@
+---
+import { TAG_GROUPS, getAllTagsWithCount } from '../data/taxonomy';
+import TagPill from './TagPill.astro';
+
+interface Props {
+	currentSlug?: string;
+}
+
+const { currentSlug } = Astro.props;
+const counts = await getAllTagsWithCount();
+const countMap = new Map(counts.map((c) => [c.slug, c.count]));
+---
+
+<aside class="tag-cloud" aria-label="标签云">
+	<h3 class="title">标签</h3>
+	{TAG_GROUPS.map((group) => (
+		<div class="group">
+			<p class="group-label">{group.zhLabel}</p>
+			<div class="pills">
+				{group.tags.map((t) => {
+					const count = countMap.get(t.slug);
+					return (
+						<span class:list={['pill-wrap', { active: t.slug === currentSlug, empty: !count }]}>
+							<TagPill slug={t.slug} count={count} size="sm" />
+						</span>
+					);
+				})}
+			</div>
+		</div>
+	))}
+</aside>
+
+<style>
+	.tag-cloud {
+		padding: var(--space-xl);
+		background: var(--surface-soft);
+		border-radius: var(--r-lg);
+	}
+	.title {
+		font-family: var(--font-display);
+		font-size: 1.125rem;
+		font-weight: 500;
+		color: var(--ink);
+		margin: 0 0 var(--space-md) 0;
+	}
+	.group + .group {
+		margin-top: var(--space-md);
+	}
+	.group-label {
+		font-size: 0.6875rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--muted);
+		margin: 0 0 var(--space-xs) 0;
+	}
+	.pills {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+	.pill-wrap.empty {
+		opacity: 0.45;
+	}
+	.pill-wrap.active :global(.tag-pill) {
+		background: var(--primary);
+		color: var(--on-primary);
+	}
+	.pill-wrap.active :global(.tag-pill .hash),
+	.pill-wrap.active :global(.tag-pill .count) {
+		color: rgba(255, 255, 255, 0.85);
+	}
+</style>

@@ -2,17 +2,28 @@ import { glob } from "astro/loaders";
 import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 
+const CATEGORY_SLUGS = [
+	"paradigm-shift",
+	"tech-protocols",
+	"use-cases",
+	"business-raas",
+	"security-governance",
+] as const;
+
+export type CategorySlug = (typeof CATEGORY_SLUGS)[number];
+
 const blog = defineCollection({
-	// Load Markdown and MDX files in the `src/content/blog/` directory.
 	loader: glob({ base: "./src/content/blog", pattern: "**/*.{md,mdx}" }),
-	// Type-check frontmatter using a schema
 	schema: z.object({
 		title: z.string(),
-		description: z.string(),
-		// Transform string to Date object
+		description: z.string().max(200),
 		pubDate: z.coerce.date(),
 		updatedDate: z.coerce.date().optional(),
 		heroImage: z.string().optional(),
+		category: z.enum(CATEGORY_SLUGS),
+		tags: z.array(z.string()).default([]),
+		readingTime: z.number().int().positive().optional(),
+		draft: z.boolean().default(false),
 	}),
 });
 

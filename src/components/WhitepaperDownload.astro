@@ -1,0 +1,172 @@
+---
+import { WHITEPAPER } from '../consts';
+---
+
+<aside class="whitepaper" id="whitepaper" data-whitepaper-form>
+	<div class="cover" aria-hidden="true">
+		<span>WP<br />2026</span>
+	</div>
+	<div class="body">
+		<p class="kicker">行业白皮书</p>
+		<h3>{WHITEPAPER.title}</h3>
+		<p class="sub">{WHITEPAPER.subtitle}</p>
+		<form>
+			<label class="sr-only" for="wp-email">邮箱</label>
+			<input
+				id="wp-email"
+				type="email"
+				name="email"
+				required
+				placeholder="留下邮箱即可下载"
+				autocomplete="email"
+			/>
+			<button type="submit">免费下载</button>
+		</form>
+		<div class="toast" role="status" aria-live="polite" hidden>下载链接已发送至邮箱 ✓</div>
+	</div>
+</aside>
+
+<style>
+	.whitepaper {
+		display: flex;
+		gap: var(--space-lg);
+		padding: var(--space-xl);
+		background: var(--surface-dark);
+		color: var(--on-dark);
+		border-radius: var(--r-lg);
+		position: relative;
+	}
+	.cover {
+		flex: 0 0 96px;
+		aspect-ratio: 3 / 4;
+		background: linear-gradient(160deg, var(--primary) 0%, var(--primary-active) 100%);
+		border-radius: var(--r-md);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color: var(--on-primary);
+		font-family: var(--font-display);
+		font-size: 1.5rem;
+		text-align: center;
+		line-height: 1.1;
+	}
+	.body {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-xs);
+	}
+	.kicker {
+		margin: 0;
+		font-size: 0.6875rem;
+		letter-spacing: 0.15em;
+		text-transform: uppercase;
+		color: var(--on-dark-soft);
+	}
+	.whitepaper h3 {
+		margin: 0;
+		color: var(--on-dark);
+		font-family: var(--font-display);
+		font-size: 1.125rem;
+		line-height: 1.3;
+	}
+	.sub {
+		margin: 0 0 var(--space-sm) 0;
+		color: var(--on-dark-soft);
+		font-size: 0.875rem;
+	}
+	form {
+		display: flex;
+		gap: var(--space-xs);
+		flex-wrap: wrap;
+	}
+	input {
+		flex: 1 1 160px;
+		height: 36px;
+		padding: 0 var(--space-sm);
+		background: var(--surface-dark-elevated);
+		color: var(--on-dark);
+		border: 1px solid rgba(255, 255, 255, 0.1);
+		border-radius: var(--r-md);
+		outline: none;
+		font-size: 0.875rem;
+	}
+	input::placeholder {
+		color: var(--on-dark-soft);
+	}
+	input:focus {
+		border-color: var(--primary);
+	}
+	button {
+		height: 36px;
+		padding: 0 var(--space-md);
+		background: var(--primary);
+		color: var(--on-primary);
+		border: none;
+		border-radius: var(--r-md);
+		font-size: 0.8125rem;
+		font-weight: 500;
+		cursor: pointer;
+	}
+	button:hover {
+		background: var(--primary-active);
+	}
+	.toast {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: -52px;
+		padding: var(--space-sm) var(--space-md);
+		background: var(--surface-card);
+		color: var(--ink);
+		border-radius: var(--r-md);
+		font-size: 0.875rem;
+		text-align: center;
+		opacity: 0;
+		transform: translateY(6px);
+		transition: opacity 0.2s ease, transform 0.2s ease;
+		pointer-events: none;
+	}
+	.toast.show {
+		opacity: 1;
+		transform: translateY(0);
+	}
+	@media (max-width: 480px) {
+		.whitepaper {
+			flex-direction: column;
+		}
+		.cover {
+			flex: 0 0 auto;
+			width: 96px;
+		}
+	}
+</style>
+
+<script>
+	const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+	document.querySelectorAll<HTMLElement>('[data-whitepaper-form]').forEach((wrap) => {
+		const form = wrap.querySelector('form');
+		const toast = wrap.querySelector<HTMLElement>('.toast');
+		if (!form || !toast) return;
+		form.addEventListener('submit', (e) => {
+			e.preventDefault();
+			const input = form.querySelector<HTMLInputElement>('input[type=email]');
+			if (!input) return;
+			const email = input.value.trim();
+			if (!EMAIL_RE.test(email)) {
+				toast.textContent = '请填写有效邮箱';
+			} else {
+				// eslint-disable-next-line no-console
+				console.log('[whitepaper stub] download request:', email);
+				toast.textContent = '下载链接已发送至邮箱 ✓';
+				input.value = '';
+			}
+			toast.hidden = false;
+			toast.classList.add('show');
+			window.setTimeout(() => {
+				toast.classList.remove('show');
+				window.setTimeout(() => { toast.hidden = true; }, 200);
+			}, 2400);
+		});
+	});
+</script>
